@@ -48,7 +48,7 @@ In Claude Code:
 /plugin install amanuensis@amanuensis-local
 ```
 
-Requirements: Claude Code, Python 3, Bash, and `jq`. `/task` stores run graphs in a separate data directory, set with `SCRIPTORIUM_ROOT`. Treatise and Atelier lookups are optional and skipped when not installed.
+Requirements: Claude Code, Python 3, Bash, and `jq`. `/task` stores run graphs in a separate data directory, set with `SCRIPTORIUM_ROOT` (default `~/Documents/Code/scriptorium`). Treatise and Atelier lookups are optional and skipped when not installed.
 
 ## Tests
 
@@ -71,4 +71,4 @@ This covers the state machine definition, transitions, run-graph scaffolding, ho
 
 ## License
 
-<!-- TODO: choose a license (MIT or Apache-2.0 are typical for a plugin) and add a LICENSE file. -->
+MIT. See [`LICENSE`](LICENSE).

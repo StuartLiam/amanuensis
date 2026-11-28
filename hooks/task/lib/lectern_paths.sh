@@ -11,7 +11,7 @@
 # ponytail: hardcoded personal path, same corner Bridge's own TaskIndex.cs
 # already cuts for the same data. Upgrade path: read from a config file if
 # this ever runs on more than one machine.
-scriptorium_root="${SCRIPTORIUM_ROOT:-/home/user_1/Documents/Code/scriptorium}"
+scriptorium_root="${SCRIPTORIUM_ROOT:-$HOME/Documents/Code/scriptorium}"
 lectern_root="$scriptorium_root/Lectern"
 persistent_root="$scriptorium_root/Persistent"
 persistent_kg_dir="$persistent_root/knowledge_graphs"

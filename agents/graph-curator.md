@@ -51,9 +51,9 @@ Your prompt carries:
   you at (treatises, specs, design docs — whatever `resources/` or the
   project itself holds), plus, unless the caller says otherwise, scriptorium's
   own archive tiers:
-  `${SCRIPTORIUM_ROOT:-/home/user_1/Documents/Code/scriptorium}/Archive/`
+  `${SCRIPTORIUM_ROOT:-$HOME/Documents/Code/scriptorium}/Archive/`
   (snapshots and past tasks) and
-  `${SCRIPTORIUM_ROOT:-/home/user_1/Documents/Code/scriptorium}/Shelves/tasks/<project>/**`
+  `${SCRIPTORIUM_ROOT:-$HOME/Documents/Code/scriptorium}/Shelves/tasks/<project>/**`
   (archived task graphs from this project's own past runs).
 - `OUT` — absolute path to write your output to (JSON Lines, one info packet
   per line). Create it; don't append to leftovers from a different task.
@@ -68,7 +68,7 @@ Plain `Read`/`Grep` for `SOURCES` — they're ordinary documents, not a
 guarded store. An archived task graph under `Shelves/` is still a `graph.py`
 JSON-Lines file like the live one, though, so read it the same way you'd
 read any graph: cwd
-`${SCRIPTORIUM_ROOT:-/home/user_1/Documents/Code/scriptorium}/lib/knowledge_graphs/`,
+`${SCRIPTORIUM_ROOT:-$HOME/Documents/Code/scriptorium}/lib/knowledge_graphs/`,
 
     python3 read.py node <archived-graph-path> [<id>] [--type T]
     python3 read.py edge <archived-graph-path> [--source S] [--target T] [--type T]

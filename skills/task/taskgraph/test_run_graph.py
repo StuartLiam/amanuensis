@@ -17,7 +17,7 @@ import tempfile
 from pathlib import Path
 
 PLUGIN = Path(__file__).resolve().parents[3]
-REAL_SCRIPTORIUM = Path(os.environ.get("SCRIPTORIUM_ROOT", "/home/user_1/Documents/Code/scriptorium"))
+REAL_SCRIPTORIUM = Path(os.environ.get("SCRIPTORIUM_ROOT", Path.home() / "Documents/Code/scriptorium"))
 
 ROOT = Path(tempfile.mkdtemp(prefix="run-graph-test-"))
 GRAPHS = ROOT / "Lectern" / "proj" / "tasks" / "graphs"

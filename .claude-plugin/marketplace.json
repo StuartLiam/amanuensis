@@ -1,6 +1,6 @@
 {
   "name": "amanuensis-local",
-  "owner": { "name": "user_1" },
+  "owner": { "name": "StuartLiam" },
   "plugins": [
     {
       "name": "amanuensis",

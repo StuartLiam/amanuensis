@@ -56,7 +56,7 @@ Your prompt carries:
 ## Rules
 
 Read-only access to the graph. Run these with cwd
-`${SCRIPTORIUM_ROOT:-/home/user_1/Documents/Code/scriptorium}/lib/knowledge_graphs/`:
+`${SCRIPTORIUM_ROOT:-$HOME/Documents/Code/scriptorium}/lib/knowledge_graphs/`:
 
     python3 read.py node <GRAPH> [<id>] [--type T]
     python3 read.py edge <GRAPH> [--source S] [--target T] [--type T]

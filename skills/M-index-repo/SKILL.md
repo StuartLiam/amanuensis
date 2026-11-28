@@ -2,18 +2,18 @@
 description: Machine skill (M-prefix — called from other skills, not usually by a user directly). Scans a repo and writes a scope-qualified symbol graph (files, classes, functions/methods, variables at every scope, and calls/extends/instantiates/uses edges between them) as its own JSON file, using the graph.py data structure but a separate store from M-knowlage-graph. Invoke when another skill needs a structural index of a repo instead of hand-written notes.
 ---
 
-M-prefix means this skill exists to be called *from* other skills' instructions (e.g. "call `M-index-repo` to find out what kind of repo this is"), not something a user types directly. It's a thin wrapper around scriptorium's `${SCRIPTORIUM_ROOT:-/home/user_1/Documents/Code/scriptorium}/lib/index/index_repo.py` and doesn't reimplement any of its parsing logic. `index/` is its own folder there, a sibling of `knowledge_graphs/` — the indexer only depends on `knowledge_graphs/graph.py` as a library (the `Graph` class), it isn't part of that feature. Both moved out of this plugin since neither is amanuensis-specific.
+M-prefix means this skill exists to be called *from* other skills' instructions (e.g. "call `M-index-repo` to find out what kind of repo this is"), not something a user types directly. It's a thin wrapper around scriptorium's `${SCRIPTORIUM_ROOT:-$HOME/Documents/Code/scriptorium}/lib/index/index_repo.py` and doesn't reimplement any of its parsing logic. `index/` is its own folder there, a sibling of `knowledge_graphs/` — the indexer only depends on `knowledge_graphs/graph.py` as a library (the `Graph` class), it isn't part of that feature. Both moved out of this plugin since neither is amanuensis-specific.
 
 ## Setup (one-time)
 
-`index/langs/python.py` and `index/langs/csharp.py` parse with real tree-sitter grammars (`tree-sitter`, `tree-sitter-python`, `tree-sitter-c-sharp` — the same packages, same version ranges, graphify itself uses). Before the first run: `pip install -r ${SCRIPTORIUM_ROOT:-/home/user_1/Documents/Code/scriptorium}/lib/index/requirements.txt`. `index_repo.py` fails fast with that exact command if the packages aren't importable, rather than a bare traceback — it never installs anything on your behalf.
+`index/langs/python.py` and `index/langs/csharp.py` parse with real tree-sitter grammars (`tree-sitter`, `tree-sitter-python`, `tree-sitter-c-sharp` — the same packages, same version ranges, graphify itself uses). Before the first run: `pip install -r ${SCRIPTORIUM_ROOT:-$HOME/Documents/Code/scriptorium}/lib/index/requirements.txt`. `index_repo.py` fails fast with that exact command if the packages aren't importable, rather than a bare traceback — it never installs anything on your behalf.
 
 ## Steps
 
 1. Resolve `repo_root`: caller-supplied path, else `git rev-parse --show-toplevel`, else `pwd`.
 2. Call the `M-determine-repo-type` skill on `repo_root` to get `repo_type`.
 3. Resolve the output file: caller-supplied path, else `${CLAUDE_PLUGIN_ROOT}/assets/repo_index/<project-name>.json` where `<project-name>` is the basename of `repo_root`. This is a separate store from `M-knowlage-graph`'s `Persistent/knowledge_graphs/` in scriptorium — the index and the knowledge graph are unrelated data, they just happen to reuse the same `graph.py` JSON shape.
-4. Run, with cwd `${SCRIPTORIUM_ROOT:-/home/user_1/Documents/Code/scriptorium}/lib/index/`:
+4. Run, with cwd `${SCRIPTORIUM_ROOT:-$HOME/Documents/Code/scriptorium}/lib/index/`:
    `python3 index_repo.py <repo_root> <repo_type> <output_file>`
 5. Report the printed `indexed N files, M symbols, K connections -> <file>` line back to whatever called this skill.
 

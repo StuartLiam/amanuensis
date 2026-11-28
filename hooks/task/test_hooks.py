@@ -15,7 +15,7 @@ from pathlib import Path
 PLUGIN = Path(__file__).resolve().parents[2]
 HOOKS = PLUGIN / "hooks"
 FIX = Path(__file__).resolve().parent / "fixtures"
-REAL_SCRIPTORIUM = Path(os.environ.get("SCRIPTORIUM_ROOT", "/home/user_1/Documents/Code/scriptorium"))
+REAL_SCRIPTORIUM = Path(os.environ.get("SCRIPTORIUM_ROOT", Path.home() / "Documents/Code/scriptorium"))
 
 # A scratch scriptorium: the real lib (the graph code) linked in, an empty Lectern of our own.
 ROOT = Path(tempfile.mkdtemp(prefix="hooks-test-"))

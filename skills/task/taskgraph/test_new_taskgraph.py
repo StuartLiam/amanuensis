@@ -16,7 +16,7 @@ from pathlib import Path
 sys.path.insert(0, os.path.dirname(__file__))
 from new_taskgraph import next_id  # noqa: E402
 
-SCRIPTORIUM_ROOT = Path(os.environ.get("SCRIPTORIUM_ROOT", "/home/user_1/Documents/Code/scriptorium"))
+SCRIPTORIUM_ROOT = Path(os.environ.get("SCRIPTORIUM_ROOT", Path.home() / "Documents/Code/scriptorium"))
 sys.path.insert(0, str(SCRIPTORIUM_ROOT / "lib" / "knowledge_graphs"))
 from graph import Graph  # noqa: E402
 

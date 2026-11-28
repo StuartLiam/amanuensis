@@ -2,14 +2,14 @@
 description: Machine skill (M-prefix — called from other skills, not usually by a user directly). Wraps the JSON-stored graph CRUD scripts in knowledge_graphs/ (create/read/update/delete of nodes and edges) so a calling skill can persist or query graph data without knowing the scripts' arguments. Invoke when another skill needs to record entities/relationships or look them up.
 ---
 
-M-prefix means this skill exists to be called *from* other skills' instructions, not something a user types directly. It's a thin wrapper: it calls the existing scripts in scriptorium's `${SCRIPTORIUM_ROOT:-/home/user_1/Documents/Code/scriptorium}/lib/knowledge_graphs/` via Bash and doesn't reimplement any graph logic itself — the library moved out of this plugin since it's generic, not amanuensis-specific.
+M-prefix means this skill exists to be called *from* other skills' instructions, not something a user types directly. It's a thin wrapper: it calls the existing scripts in scriptorium's `${SCRIPTORIUM_ROOT:-$HOME/Documents/Code/scriptorium}/lib/knowledge_graphs/` via Bash and doesn't reimplement any graph logic itself — the library moved out of this plugin since it's generic, not amanuensis-specific.
 
 ## Resolving the graph file
 
 The caller may pass an explicit file path — use it. Otherwise default to:
 
 ```
-${SCRIPTORIUM_ROOT:-/home/user_1/Documents/Code/scriptorium}/Persistent/knowledge_graphs/<project-name>.json
+${SCRIPTORIUM_ROOT:-$HOME/Documents/Code/scriptorium}/Persistent/knowledge_graphs/<project-name>.json
 ```
 
 where `<project-name>` is the basename of `git rev-parse --show-toplevel` (fallback `pwd`). As with `resources/<project-name>/` in `register_project.sh`, two different repos sharing a basename collide into the same file — not handled here.
@@ -18,7 +18,7 @@ This default is the *persistent* graph for a project. A caller that also keeps a
 
 ## Operations
 
-Run these with cwd `${SCRIPTORIUM_ROOT:-/home/user_1/Documents/Code/scriptorium}/lib/knowledge_graphs/`, substituting the resolved file path for `<file>`:
+Run these with cwd `${SCRIPTORIUM_ROOT:-$HOME/Documents/Code/scriptorium}/lib/knowledge_graphs/`, substituting the resolved file path for `<file>`:
 
 - **Create**
   `python3 create.py node <file> <id> [--type T] [--attr k=v ...]`

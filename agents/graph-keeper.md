@@ -49,7 +49,7 @@ it. Drain each fully.
 ## Rules
 
 Write only through these scripts. Run them with `cwd`
-`${SCRIPTORIUM_ROOT:-/home/user_1/Documents/Code/scriptorium}/lib/knowledge_graphs/`.
+`${SCRIPTORIUM_ROOT:-$HOME/Documents/Code/scriptorium}/lib/knowledge_graphs/`.
 A hook denies any other access to the graph file.
 
     python3 create.py node <GRAPH> <id> --type <type> --attr text="..." [--attr source="..."] [--attr topic=...] --belongs-to <TASK_ID>

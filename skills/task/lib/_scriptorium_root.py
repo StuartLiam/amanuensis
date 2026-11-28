@@ -7,4 +7,4 @@ already singular there, nothing to centralize.
 import os
 from pathlib import Path
 
-SCRIPTORIUM_ROOT = Path(os.environ.get("SCRIPTORIUM_ROOT", "/home/user_1/Documents/Code/scriptorium"))
+SCRIPTORIUM_ROOT = Path(os.environ.get("SCRIPTORIUM_ROOT", Path.home() / "Documents/Code/scriptorium"))
