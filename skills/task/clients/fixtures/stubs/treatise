@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Stub Treatise: canned output copied from the real binary (fixtures/treatise_*.txt).
+dir="$(cd "$(dirname "$0")/.." && pwd)"
+[ "$1" = "--data-dir" ] && shift 2
+case "$1" in
+  axioms) cat "$dir/treatise_axioms.txt" ;;
+  query) cat "$dir/treatise_query.txt" ;;
+  recheck) if [ -n "${STUB_DRIFT:-}" ]; then printf '1 drifted ref(s)\nverify_failed: abc123 pytest -q\n'; else cat "$dir/treatise_recheck.txt"; fi ;;
+  *) echo "stub: unsupported $1" >&2; exit 2 ;;
+esac

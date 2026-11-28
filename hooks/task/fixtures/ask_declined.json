@@ -1,0 +1,48 @@
+{
+  "_provenance": "documented shape, NOT captured from a live session -- replace with a real capture (plan Phase 0.1) before trusting field names",
+  "session_id": "SESSION",
+  "cwd": "/repo",
+  "hook_event_name": "PostToolUse",
+  "tool_name": "AskUserQuestion",
+  "tool_input": {
+    "questions": [
+      {
+        "question": "[approve:frame] Goal and 2 criteria. Approve?",
+        "header": "Frame",
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "Approve (Recommended)",
+            "description": "go"
+          },
+          {
+            "label": "Change",
+            "description": "edit"
+          }
+        ]
+      }
+    ]
+  },
+  "tool_response": {
+    "questions": [
+      {
+        "question": "[approve:frame] Goal and 2 criteria. Approve?",
+        "header": "Frame",
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "Approve (Recommended)",
+            "description": "go"
+          },
+          {
+            "label": "Change",
+            "description": "edit"
+          }
+        ]
+      }
+    ],
+    "answers": {
+      "[approve:frame] Goal and 2 criteria. Approve?": "Change"
+    }
+  }
+}

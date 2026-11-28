@@ -1,0 +1,309 @@
+{"kind":"meta","attrs":{"description":"The /task state machine, v3. Read by fsm/transition.py and hooks/task/allowed_actions_guard.sh. See skills/task/fsm/v3/README.md.","max_visits":"3","version":"3"}}
+{"kind":"node","id":"start","type":"state","attrs":{"tag":"start","label":"Start","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"determine_repo_type","type":"state","attrs":{"tag":"determine_repo_type","label":"Determine repo type","skill":"M-determine-repo-type","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"repo_claude_code_plugin","type":"state","attrs":{"tag":"repo_type","label":"claude-code-plugin","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"repo_unity","type":"state","attrs":{"tag":"repo_type","label":"unity","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"repo_unreal","type":"state","attrs":{"tag":"repo_type","label":"unreal","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"repo_godot","type":"state","attrs":{"tag":"repo_type","label":"godot","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"repo_rust","type":"state","attrs":{"tag":"repo_type","label":"rust","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"repo_go","type":"state","attrs":{"tag":"repo_type","label":"go","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"repo_python","type":"state","attrs":{"tag":"repo_type","label":"python","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"repo_web_frontend","type":"state","attrs":{"tag":"repo_type","label":"web-frontend","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"repo_node","type":"state","attrs":{"tag":"repo_type","label":"node","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"repo_unknown","type":"state","attrs":{"tag":"repo_type","label":"unknown","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"classify","type":"state","attrs":{"tag":"classify","label":"Classify","skill":"M-estimate-complexity","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"class_0","type":"state","attrs":{"tag":"class","label":"0: trivial","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"class_1","type":"state","attrs":{"tag":"class","label":"1: simple","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"class_2","type":"state","attrs":{"tag":"class","label":"2: routine","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"class_3","type":"state","attrs":{"tag":"class","label":"3: complex","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"class_4","type":"state","attrs":{"tag":"class","label":"4: open-complex","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"reclassify","type":"state","attrs":{"tag":"classify","label":"Reclassify","skill":"M-estimate-complexity","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"trivial_frame","type":"state","attrs":{"tag":"trivial","label":"Frame","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"trivial_look","type":"state","attrs":{"tag":"trivial","label":"Look","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"trivial_baseline","type":"state","attrs":{"tag":"trivial","label":"Baseline","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"trivial_do","type":"state","attrs":{"tag":"trivial","label":"Do","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch","Edit","Write"]}}
+{"kind":"node","id":"trivial_check","type":"state","attrs":{"tag":"trivial","label":"Check","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"trivial_scope","type":"state","attrs":{"tag":"trivial","label":"Check scope","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"trivial_docs","type":"state","attrs":{"tag":"trivial","label":"Check docs","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch","Edit","Write"]}}
+{"kind":"node","id":"trivial_lint","type":"state","attrs":{"tag":"trivial","label":"Lint","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch","Edit","Write"]}}
+{"kind":"node","id":"trivial_report","type":"state","attrs":{"tag":"trivial","label":"Report","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"trivial_ask_accept","type":"state","attrs":{"tag":"trivial","label":"Ask user: accept","human":"ask:accept","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch","AskUserQuestion"]}}
+{"kind":"node","id":"end@trivial","type":"state","attrs":{"tag":"end","label":"End (trivial)"}}
+{"kind":"node","id":"trivial_ask_target","type":"state","attrs":{"tag":"trivial","label":"Ask user: target","human":"ask:target","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch","AskUserQuestion"]}}
+{"kind":"node","id":"trivial_ask_baseline","type":"state","attrs":{"tag":"trivial","label":"Ask user: baseline failed","human":"ask:baseline","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch","AskUserQuestion"]}}
+{"kind":"node","id":"blocked@trivial","type":"state","attrs":{"tag":"blocked","label":"Blocked (trivial)","human":"approve:unblock","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch","AskUserQuestion"]}}
+{"kind":"node","id":"abandoned@trivial","type":"state","attrs":{"tag":"abandoned","label":"Abandoned (trivial)","human":"approve:abandon"}}
+{"kind":"node","id":"simple_frame","type":"state","attrs":{"tag":"simple","label":"Frame","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"simple_treatise_probe","type":"state","attrs":{"tag":"simple","label":"Treatise probe","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"simple_treatise_conventions","type":"state","attrs":{"tag":"simple","label":"Treatise conventions","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"simple_treatise_skip","type":"state","attrs":{"tag":"simple","label":"Treatise skip","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"simple_treatise_done","type":"state","attrs":{"tag":"simple","label":"Treatise done","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"simple_look","type":"state","attrs":{"tag":"simple","label":"Look","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"simple_baseline","type":"state","attrs":{"tag":"simple","label":"Baseline","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"simple_exec_plan","type":"state","attrs":{"tag":"simple","label":"Exec: plan","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"simple_ask_plan","type":"state","attrs":{"tag":"simple","label":"Ask user: plan","human":"ask:plan","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch","AskUserQuestion"]}}
+{"kind":"node","id":"simple_exec_step","type":"state","attrs":{"tag":"simple","label":"Exec: step","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch","Edit","Write"]}}
+{"kind":"node","id":"simple_exec_verify","type":"state","attrs":{"tag":"simple","label":"Exec: verify","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"simple_exec_next","type":"state","attrs":{"tag":"simple","label":"Exec: next","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"simple_exec_done","type":"state","attrs":{"tag":"simple","label":"Exec: done","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"simple_check","type":"state","attrs":{"tag":"simple","label":"Check","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"simple_scope","type":"state","attrs":{"tag":"simple","label":"Scope","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"simple_docs","type":"state","attrs":{"tag":"simple","label":"Docs","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch","Edit","Write"]}}
+{"kind":"node","id":"simple_lint","type":"state","attrs":{"tag":"simple","label":"Lint","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch","Edit","Write"]}}
+{"kind":"node","id":"simple_report","type":"state","attrs":{"tag":"simple","label":"Report","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"simple_ask_accept","type":"state","attrs":{"tag":"simple","label":"Ask user: accept","human":"ask:accept","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch","AskUserQuestion"]}}
+{"kind":"node","id":"end@simple","type":"state","attrs":{"tag":"end","label":"End (simple)"}}
+{"kind":"node","id":"simple_ask_target","type":"state","attrs":{"tag":"simple","label":"Ask user: target","human":"ask:target","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch","AskUserQuestion"]}}
+{"kind":"node","id":"simple_ask_baseline","type":"state","attrs":{"tag":"simple","label":"Ask user: baseline","human":"ask:baseline","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch","AskUserQuestion"]}}
+{"kind":"node","id":"blocked@simple","type":"state","attrs":{"tag":"blocked","label":"Blocked (simple)","human":"approve:unblock","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch","AskUserQuestion"]}}
+{"kind":"node","id":"abandoned@simple","type":"state","attrs":{"tag":"abandoned","label":"Abandoned (simple)","human":"approve:abandon"}}
+{"kind":"node","id":"complex_atelier_probe","type":"state","attrs":{"tag":"complex","label":"Atelier probe","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"complex_atelier_next","type":"state","attrs":{"tag":"complex","label":"Atelier next","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"complex_atelier_widen","type":"state","attrs":{"tag":"complex","label":"Atelier widen","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"complex_atelier_claim","type":"state","attrs":{"tag":"complex","label":"Atelier claim","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"complex_atelier_skip","type":"state","attrs":{"tag":"complex","label":"Atelier skip","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"complex_atelier_done","type":"state","attrs":{"tag":"complex","label":"Atelier done","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"complex_frame","type":"state","attrs":{"tag":"complex","label":"Frame","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"complex_treatise_probe","type":"state","attrs":{"tag":"complex","label":"Treatise probe","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"complex_treatise_conventions","type":"state","attrs":{"tag":"complex","label":"Treatise conventions","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"complex_treatise_skip","type":"state","attrs":{"tag":"complex","label":"Treatise skip","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"complex_treatise_done","type":"state","attrs":{"tag":"complex","label":"Treatise done","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"complex_look","type":"state","attrs":{"tag":"complex","label":"Look","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"complex_baseline","type":"state","attrs":{"tag":"complex","label":"Baseline","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"complex_exec_plan","type":"state","attrs":{"tag":"complex","label":"Exec: plan","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"complex_ask_plan","type":"state","attrs":{"tag":"complex","label":"Ask user: plan","human":"ask:plan","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch","AskUserQuestion"]}}
+{"kind":"node","id":"complex_exec_step","type":"state","attrs":{"tag":"complex","label":"Exec: step","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch","Edit","Write"]}}
+{"kind":"node","id":"complex_exec_verify","type":"state","attrs":{"tag":"complex","label":"Exec: verify","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"complex_exec_next","type":"state","attrs":{"tag":"complex","label":"Exec: next","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"complex_exec_done","type":"state","attrs":{"tag":"complex","label":"Exec: done","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"complex_check","type":"state","attrs":{"tag":"complex","label":"Check","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"complex_treatise_recheck_probe","type":"state","attrs":{"tag":"complex","label":"Treatise recheck probe","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"complex_treatise_recheck","type":"state","attrs":{"tag":"complex","label":"Treatise recheck","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"complex_treatise_recheck_skip","type":"state","attrs":{"tag":"complex","label":"Treatise recheck skip","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"complex_treatise_recheck_done","type":"state","attrs":{"tag":"complex","label":"Treatise recheck done","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"complex_scope","type":"state","attrs":{"tag":"complex","label":"Scope","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"complex_docs","type":"state","attrs":{"tag":"complex","label":"Docs","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch","Edit","Write"]}}
+{"kind":"node","id":"complex_lint","type":"state","attrs":{"tag":"complex","label":"Lint","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch","Edit","Write"]}}
+{"kind":"node","id":"complex_report","type":"state","attrs":{"tag":"complex","label":"Report","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch"]}}
+{"kind":"node","id":"complex_ask_accept","type":"state","attrs":{"tag":"complex","label":"Ask user: accept","human":"ask:accept","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch","AskUserQuestion"]}}
+{"kind":"node","id":"end@complex","type":"state","attrs":{"tag":"end","label":"End (complex)"}}
+{"kind":"node","id":"complex_ask_target","type":"state","attrs":{"tag":"complex","label":"Ask user: target","human":"ask:target","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch","AskUserQuestion"]}}
+{"kind":"node","id":"complex_ask_baseline","type":"state","attrs":{"tag":"complex","label":"Ask user: baseline","human":"ask:baseline","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch","AskUserQuestion"]}}
+{"kind":"node","id":"blocked@complex","type":"state","attrs":{"tag":"blocked","label":"Blocked (complex)","human":"approve:unblock","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch","AskUserQuestion"]}}
+{"kind":"node","id":"abandoned@complex","type":"state","attrs":{"tag":"abandoned","label":"Abandoned (complex)","human":"approve:abandon"}}
+{"kind":"node","id":"unbuilt","type":"state","attrs":{"tag":"unbuilt","label":"Branch not built","human":"ask:unbuilt","allowed_actions":["Read","Grep","Glob","Bash","TodoWrite","Skill","ToolSearch","AskUserQuestion"]}}
+{"kind":"node","id":"abandoned","type":"state","attrs":{"tag":"abandoned","label":"Abandoned","human":"approve:abandon"}}
+{"kind":"node","id":"end","type":"state","attrs":{"tag":"end","label":"End"}}
+{"kind":"edge","source":"start","target":"determine_repo_type","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"determine_repo_type","target":"repo_claude_code_plugin","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"determine_repo_type","target":"repo_unity","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"determine_repo_type","target":"repo_unreal","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"determine_repo_type","target":"repo_godot","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"determine_repo_type","target":"repo_rust","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"determine_repo_type","target":"repo_go","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"determine_repo_type","target":"repo_python","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"determine_repo_type","target":"repo_web_frontend","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"determine_repo_type","target":"repo_node","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"determine_repo_type","target":"repo_unknown","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"repo_claude_code_plugin","target":"classify","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"repo_unity","target":"classify","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"repo_unreal","target":"classify","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"repo_godot","target":"classify","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"repo_rust","target":"classify","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"repo_go","target":"classify","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"repo_python","target":"classify","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"repo_web_frontend","target":"classify","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"repo_node","target":"classify","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"repo_unknown","target":"classify","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"classify","target":"class_0","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"classify","target":"class_1","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"classify","target":"class_2","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"classify","target":"class_3","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"classify","target":"class_4","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"reclassify","target":"classify","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"class_0","target":"trivial_frame","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"trivial_frame","target":"trivial_look","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"trivial_look","target":"trivial_baseline","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"first pass, no edits yet"}}
+{"kind":"edge","source":"trivial_look","target":"trivial_do","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"second pass after a rejected result: the tree already has edits, so there is no baseline to take"}}
+{"kind":"edge","source":"trivial_look","target":"blocked@trivial","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the target state would be entered a third time (max_visits)"}}
+{"kind":"edge","source":"trivial_do","target":"trivial_check","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"trivial_check","target":"trivial_scope","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"trivial_scope","target":"trivial_docs","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"trivial_docs","target":"trivial_lint","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"trivial_lint","target":"trivial_report","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"trivial_look","target":"reclassify","type":"transition","attrs":{"criteria":"reopen reclassify: the task is not trivial, --because names the node that shows it","criteria_kind":"none","cause":"not_trivial","requires_because":"true"}}
+{"kind":"edge","source":"trivial_check","target":"reclassify","type":"transition","attrs":{"criteria":"reopen reclassify: the task is not trivial, --because names the node that shows it","criteria_kind":"none","cause":"not_trivial","requires_because":"true"}}
+{"kind":"edge","source":"trivial_do","target":"blocked@trivial","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the target state would be entered a third time (max_visits)"}}
+{"kind":"edge","source":"trivial_check","target":"blocked@trivial","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the target state would be entered a third time (max_visits)"}}
+{"kind":"edge","source":"trivial_scope","target":"blocked@trivial","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the target state would be entered a third time (max_visits)"}}
+{"kind":"edge","source":"trivial_docs","target":"blocked@trivial","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the target state would be entered a third time (max_visits)"}}
+{"kind":"edge","source":"trivial_lint","target":"blocked@trivial","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the target state would be entered a third time (max_visits)"}}
+{"kind":"edge","source":"blocked@trivial","target":"trivial_frame","type":"transition","attrs":{"criteria":"reopen trivial_frame: user approved unblock, --because names the node that shows it","criteria_kind":"none","cause":"wrong_goal","requires_because":"true"}}
+{"kind":"edge","source":"blocked@trivial","target":"abandoned@trivial","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"user chose abandon"}}
+{"kind":"edge","source":"trivial_docs","target":"trivial_check","type":"transition","attrs":{"criteria":"reopen trivial_check: this state edited a file, so the check is stale, --because names the node that shows it","criteria_kind":"none","cause":"edited","requires_because":"true","when":"exempt from max_visits: a re-check after an edit is not a retry"}}
+{"kind":"edge","source":"trivial_lint","target":"trivial_check","type":"transition","attrs":{"criteria":"reopen trivial_check: this state edited a file, so the check is stale, --because names the node that shows it","criteria_kind":"none","cause":"edited","requires_because":"true","when":"exempt from max_visits: a re-check after an edit is not a retry"}}
+{"kind":"edge","source":"trivial_check","target":"trivial_do","type":"transition","attrs":{"criteria":"reopen trivial_do: still trivial and the goal holds, but the do has issues, --because names the node that shows it","criteria_kind":"none","cause":"failed_check","requires_because":"true"}}
+{"kind":"edge","source":"trivial_check","target":"trivial_frame","type":"transition","attrs":{"criteria":"reopen trivial_frame: the goal was wrong, --because names the node that shows it","criteria_kind":"none","cause":"wrong_goal","requires_because":"true"}}
+{"kind":"edge","source":"trivial_scope","target":"trivial_do","type":"transition","attrs":{"criteria":"reopen trivial_do: still trivial and the goal holds, but the do has issues, --because names the node that shows it","criteria_kind":"none","cause":"failed_check","requires_because":"true"}}
+{"kind":"edge","source":"trivial_scope","target":"trivial_frame","type":"transition","attrs":{"criteria":"reopen trivial_frame: the goal was wrong, --because names the node that shows it","criteria_kind":"none","cause":"wrong_goal","requires_because":"true"}}
+{"kind":"edge","source":"trivial_look","target":"trivial_report","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"nothing to change (already done, or a question with no edit)"}}
+{"kind":"edge","source":"trivial_baseline","target":"trivial_do","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"baseline passed, or the repo has no check"}}
+{"kind":"edge","source":"trivial_baseline","target":"blocked@trivial","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the target state would be entered a third time (max_visits)"}}
+{"kind":"edge","source":"trivial_frame","target":"reclassify","type":"transition","attrs":{"criteria":"reopen reclassify: the task is not trivial, --because names the node that shows it","criteria_kind":"none","cause":"not_trivial","requires_because":"true"}}
+{"kind":"edge","source":"trivial_frame","target":"trivial_ask_target","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the request is ambiguous"}}
+{"kind":"edge","source":"trivial_look","target":"trivial_ask_target","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the target is missing or ambiguous"}}
+{"kind":"edge","source":"trivial_ask_target","target":"trivial_look","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"user answered"}}
+{"kind":"edge","source":"trivial_ask_target","target":"abandoned@trivial","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"user chose abandon"}}
+{"kind":"edge","source":"trivial_baseline","target":"trivial_ask_baseline","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the check failed before any edit"}}
+{"kind":"edge","source":"trivial_ask_baseline","target":"trivial_do","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"user chose to continue; the failure is noted as already there"}}
+{"kind":"edge","source":"trivial_ask_baseline","target":"blocked@trivial","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the target state would be entered a third time (max_visits)"}}
+{"kind":"edge","source":"trivial_ask_baseline","target":"abandoned@trivial","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"user chose abandon"}}
+{"kind":"edge","source":"trivial_report","target":"trivial_ask_accept","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"trivial_ask_accept","target":"end@trivial","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"user accepted"}}
+{"kind":"edge","source":"trivial_ask_accept","target":"trivial_frame","type":"transition","attrs":{"criteria":"reopen trivial_frame: the user rejected the result, --because names the node that shows it","criteria_kind":"none","cause":"wrong_goal","requires_because":"true"}}
+{"kind":"edge","source":"trivial_ask_accept","target":"abandoned@trivial","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"user chose abandon"}}
+{"kind":"edge","source":"trivial_ask_accept","target":"blocked@trivial","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the target state would be entered a third time (max_visits)"}}
+{"kind":"edge","source":"simple_frame","target":"simple_treatise_probe","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"simple_treatise_probe","target":"simple_treatise_conventions","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"Treatise is installed"}}
+{"kind":"edge","source":"simple_treatise_probe","target":"simple_treatise_skip","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"Treatise is not installed"}}
+{"kind":"edge","source":"simple_treatise_conventions","target":"simple_treatise_done","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"simple_treatise_skip","target":"simple_treatise_done","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"class_1","target":"simple_frame","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"simple_treatise_done","target":"simple_look","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"simple_look","target":"simple_baseline","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"first pass, no edits yet"}}
+{"kind":"edge","source":"simple_look","target":"simple_exec_plan","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"second pass after a rejected result: the tree already has edits, so there is no baseline to take"}}
+{"kind":"edge","source":"simple_look","target":"simple_report","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"nothing to change (already done, or a question with no edit)"}}
+{"kind":"edge","source":"simple_look","target":"simple_ask_target","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the target is missing or ambiguous"}}
+{"kind":"edge","source":"simple_frame","target":"simple_ask_target","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the request is ambiguous"}}
+{"kind":"edge","source":"simple_ask_target","target":"simple_look","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"user answered"}}
+{"kind":"edge","source":"simple_ask_target","target":"abandoned@simple","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"user chose abandon"}}
+{"kind":"edge","source":"simple_baseline","target":"simple_exec_plan","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"baseline passed, or the repo has no check"}}
+{"kind":"edge","source":"simple_baseline","target":"simple_ask_baseline","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the check failed before any edit"}}
+{"kind":"edge","source":"simple_ask_baseline","target":"simple_exec_plan","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"user chose to continue; the failure is noted as already there"}}
+{"kind":"edge","source":"simple_ask_baseline","target":"abandoned@simple","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"user chose abandon"}}
+{"kind":"edge","source":"simple_exec_plan","target":"simple_ask_plan","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"simple_ask_plan","target":"simple_exec_step","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"user approved the plan"}}
+{"kind":"edge","source":"simple_ask_plan","target":"simple_exec_plan","type":"transition","attrs":{"criteria":"reopen simple_exec_plan: the user asked for a revised plan, --because names the node that shows it","criteria_kind":"none","cause":"bad_plan","requires_because":"true"}}
+{"kind":"edge","source":"simple_ask_plan","target":"abandoned@simple","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"user chose abandon"}}
+{"kind":"edge","source":"simple_exec_step","target":"simple_exec_verify","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"exempt from max_visits: verifying a step is not a retry"}}
+{"kind":"edge","source":"simple_exec_verify","target":"simple_exec_next","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the step passed its verify"}}
+{"kind":"edge","source":"simple_exec_verify","target":"simple_exec_step","type":"transition","attrs":{"criteria":"reopen simple_exec_step: the step failed its verify, --because names the node that shows it","criteria_kind":"none","cause":"failed_check","requires_because":"true","when":"counted per step, so a later step does not count against an earlier one"}}
+{"kind":"edge","source":"simple_exec_verify","target":"simple_exec_plan","type":"transition","attrs":{"criteria":"reopen simple_exec_plan: the step shows the plan is wrong, --because names the node that shows it","criteria_kind":"none","cause":"bad_plan","requires_because":"true"}}
+{"kind":"edge","source":"simple_exec_next","target":"simple_exec_step","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","cause":"next_step","when":"steps remain; this move starts a new count for the step"}}
+{"kind":"edge","source":"simple_exec_next","target":"simple_exec_done","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"no steps remain"}}
+{"kind":"edge","source":"simple_exec_done","target":"simple_check","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"simple_check","target":"simple_scope","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"simple_scope","target":"simple_docs","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"simple_docs","target":"simple_lint","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"simple_lint","target":"simple_report","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"simple_report","target":"simple_ask_accept","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"simple_ask_accept","target":"end@simple","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"user accepted"}}
+{"kind":"edge","source":"simple_ask_accept","target":"simple_frame","type":"transition","attrs":{"criteria":"reopen simple_frame: the user rejected the result, --because names the node that shows it","criteria_kind":"none","cause":"wrong_goal","requires_because":"true"}}
+{"kind":"edge","source":"simple_ask_accept","target":"abandoned@simple","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"user chose abandon"}}
+{"kind":"edge","source":"simple_check","target":"simple_exec_step","type":"transition","attrs":{"criteria":"reopen simple_exec_step: still simple and the goal holds, but the execution has issues, --because names the node that shows it","criteria_kind":"none","cause":"failed_check","requires_because":"true"}}
+{"kind":"edge","source":"simple_check","target":"simple_exec_plan","type":"transition","attrs":{"criteria":"reopen simple_exec_plan: the plan was wrong, --because names the node that shows it","criteria_kind":"none","cause":"bad_plan","requires_because":"true"}}
+{"kind":"edge","source":"simple_check","target":"simple_frame","type":"transition","attrs":{"criteria":"reopen simple_frame: the goal was wrong, --because names the node that shows it","criteria_kind":"none","cause":"wrong_goal","requires_because":"true"}}
+{"kind":"edge","source":"simple_scope","target":"simple_exec_step","type":"transition","attrs":{"criteria":"reopen simple_exec_step: still simple and the goal holds, but the execution has issues, --because names the node that shows it","criteria_kind":"none","cause":"failed_check","requires_because":"true"}}
+{"kind":"edge","source":"simple_scope","target":"simple_exec_plan","type":"transition","attrs":{"criteria":"reopen simple_exec_plan: the plan was wrong, --because names the node that shows it","criteria_kind":"none","cause":"bad_plan","requires_because":"true"}}
+{"kind":"edge","source":"simple_scope","target":"simple_frame","type":"transition","attrs":{"criteria":"reopen simple_frame: the goal was wrong, --because names the node that shows it","criteria_kind":"none","cause":"wrong_goal","requires_because":"true"}}
+{"kind":"edge","source":"simple_docs","target":"simple_check","type":"transition","attrs":{"criteria":"reopen simple_check: this state edited a file, so the check is stale, --because names the node that shows it","criteria_kind":"none","cause":"edited","requires_because":"true","when":"exempt from max_visits: a re-check after an edit is not a retry"}}
+{"kind":"edge","source":"simple_lint","target":"simple_check","type":"transition","attrs":{"criteria":"reopen simple_check: this state edited a file, so the check is stale, --because names the node that shows it","criteria_kind":"none","cause":"edited","requires_because":"true","when":"exempt from max_visits: a re-check after an edit is not a retry"}}
+{"kind":"edge","source":"simple_frame","target":"reclassify","type":"transition","attrs":{"criteria":"reopen reclassify: the task is not simple, --because names the node that shows it","criteria_kind":"none","cause":"not_simple","requires_because":"true"}}
+{"kind":"edge","source":"simple_look","target":"reclassify","type":"transition","attrs":{"criteria":"reopen reclassify: the task is not simple, --because names the node that shows it","criteria_kind":"none","cause":"not_simple","requires_because":"true"}}
+{"kind":"edge","source":"simple_exec_plan","target":"reclassify","type":"transition","attrs":{"criteria":"reopen reclassify: the plan shows the task is not simple, --because names the node that shows it","criteria_kind":"none","cause":"not_simple","requires_because":"true"}}
+{"kind":"edge","source":"simple_check","target":"reclassify","type":"transition","attrs":{"criteria":"reopen reclassify: the check shows the task is not simple, --because names the node that shows it","criteria_kind":"none","cause":"not_simple","requires_because":"true"}}
+{"kind":"edge","source":"simple_look","target":"blocked@simple","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the target state would be entered a third time (max_visits)"}}
+{"kind":"edge","source":"simple_baseline","target":"blocked@simple","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the target state would be entered a third time (max_visits)"}}
+{"kind":"edge","source":"simple_ask_baseline","target":"blocked@simple","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the target state would be entered a third time (max_visits)"}}
+{"kind":"edge","source":"simple_ask_plan","target":"blocked@simple","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the target state would be entered a third time (max_visits)"}}
+{"kind":"edge","source":"simple_check","target":"blocked@simple","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the target state would be entered a third time (max_visits)"}}
+{"kind":"edge","source":"simple_scope","target":"blocked@simple","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the target state would be entered a third time (max_visits)"}}
+{"kind":"edge","source":"simple_docs","target":"blocked@simple","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the target state would be entered a third time (max_visits)"}}
+{"kind":"edge","source":"simple_lint","target":"blocked@simple","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the target state would be entered a third time (max_visits)"}}
+{"kind":"edge","source":"simple_ask_accept","target":"blocked@simple","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the target state would be entered a third time (max_visits)"}}
+{"kind":"edge","source":"simple_exec_verify","target":"blocked@simple","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the target state would be entered a third time (max_visits), counted per step"}}
+{"kind":"edge","source":"blocked@simple","target":"simple_frame","type":"transition","attrs":{"criteria":"reopen simple_frame: user approved unblock, --because names the node that shows it","criteria_kind":"none","cause":"wrong_goal","requires_because":"true"}}
+{"kind":"edge","source":"blocked@simple","target":"abandoned@simple","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"user chose abandon"}}
+{"kind":"edge","source":"class_3","target":"complex_atelier_probe","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"complex_atelier_probe","target":"complex_atelier_next","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"Atelier is installed"}}
+{"kind":"edge","source":"complex_atelier_probe","target":"complex_atelier_skip","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"Atelier is not installed"}}
+{"kind":"edge","source":"complex_atelier_next","target":"complex_atelier_widen","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"there is a ready item"}}
+{"kind":"edge","source":"complex_atelier_next","target":"complex_atelier_skip","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the queue is empty"}}
+{"kind":"edge","source":"complex_atelier_widen","target":"complex_atelier_claim","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"complex_atelier_claim","target":"complex_atelier_done","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"complex_atelier_skip","target":"complex_atelier_done","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"complex_atelier_done","target":"complex_frame","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"complex_check","target":"complex_treatise_recheck_probe","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"complex_treatise_recheck_probe","target":"complex_treatise_recheck","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"Treatise is installed"}}
+{"kind":"edge","source":"complex_treatise_recheck_probe","target":"complex_treatise_recheck_skip","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"Treatise is not installed"}}
+{"kind":"edge","source":"complex_treatise_recheck","target":"complex_treatise_recheck_done","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"nothing drifted and no verify failed"}}
+{"kind":"edge","source":"complex_treatise_recheck","target":"complex_exec_step","type":"transition","attrs":{"criteria":"reopen complex_exec_step: a cited example drifted or a verify failed, --because names the node that shows it","criteria_kind":"none","cause":"failed_check","requires_because":"true"}}
+{"kind":"edge","source":"complex_treatise_recheck","target":"blocked@complex","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the target state would be entered a third time (max_visits)"}}
+{"kind":"edge","source":"complex_treatise_recheck_skip","target":"complex_treatise_recheck_done","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"complex_treatise_recheck_done","target":"complex_scope","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"complex_frame","target":"complex_treatise_probe","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"complex_treatise_probe","target":"complex_treatise_conventions","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"Treatise is installed"}}
+{"kind":"edge","source":"complex_treatise_probe","target":"complex_treatise_skip","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"Treatise is not installed"}}
+{"kind":"edge","source":"complex_treatise_conventions","target":"complex_treatise_done","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"complex_treatise_skip","target":"complex_treatise_done","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"complex_treatise_done","target":"complex_look","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"complex_look","target":"complex_baseline","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"first pass, no edits yet"}}
+{"kind":"edge","source":"complex_look","target":"complex_exec_plan","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"second pass after a rejected result: the tree already has edits, so there is no baseline to take"}}
+{"kind":"edge","source":"complex_look","target":"complex_report","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"nothing to change (already done, or a question with no edit)"}}
+{"kind":"edge","source":"complex_look","target":"complex_ask_target","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the target is missing or ambiguous"}}
+{"kind":"edge","source":"complex_frame","target":"complex_ask_target","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the request is ambiguous"}}
+{"kind":"edge","source":"complex_ask_target","target":"complex_look","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"user answered"}}
+{"kind":"edge","source":"complex_ask_target","target":"abandoned@complex","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"user chose abandon"}}
+{"kind":"edge","source":"complex_baseline","target":"complex_exec_plan","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"baseline passed, or the repo has no check"}}
+{"kind":"edge","source":"complex_baseline","target":"complex_ask_baseline","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the check failed before any edit"}}
+{"kind":"edge","source":"complex_ask_baseline","target":"complex_exec_plan","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"user chose to continue; the failure is noted as already there"}}
+{"kind":"edge","source":"complex_ask_baseline","target":"abandoned@complex","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"user chose abandon"}}
+{"kind":"edge","source":"complex_exec_plan","target":"complex_ask_plan","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"complex_ask_plan","target":"complex_exec_step","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"user approved the plan"}}
+{"kind":"edge","source":"complex_ask_plan","target":"complex_exec_plan","type":"transition","attrs":{"criteria":"reopen complex_exec_plan: the user asked for a revised plan, --because names the node that shows it","criteria_kind":"none","cause":"bad_plan","requires_because":"true"}}
+{"kind":"edge","source":"complex_ask_plan","target":"abandoned@complex","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"user chose abandon"}}
+{"kind":"edge","source":"complex_exec_step","target":"complex_exec_verify","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"exempt from max_visits: verifying a step is not a retry"}}
+{"kind":"edge","source":"complex_exec_verify","target":"complex_exec_next","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the step passed its verify"}}
+{"kind":"edge","source":"complex_exec_verify","target":"complex_exec_step","type":"transition","attrs":{"criteria":"reopen complex_exec_step: the step failed its verify, --because names the node that shows it","criteria_kind":"none","cause":"failed_check","requires_because":"true","when":"counted per step, so a later step does not count against an earlier one"}}
+{"kind":"edge","source":"complex_exec_verify","target":"complex_exec_plan","type":"transition","attrs":{"criteria":"reopen complex_exec_plan: the step shows the plan is wrong, --because names the node that shows it","criteria_kind":"none","cause":"bad_plan","requires_because":"true"}}
+{"kind":"edge","source":"complex_exec_next","target":"complex_exec_step","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","cause":"next_step","when":"steps remain; this move starts a new count for the step"}}
+{"kind":"edge","source":"complex_exec_next","target":"complex_exec_done","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"no steps remain"}}
+{"kind":"edge","source":"complex_exec_done","target":"complex_check","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"complex_scope","target":"complex_docs","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"complex_docs","target":"complex_lint","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"complex_lint","target":"complex_report","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"complex_report","target":"complex_ask_accept","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"complex_ask_accept","target":"end@complex","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"user accepted"}}
+{"kind":"edge","source":"complex_ask_accept","target":"complex_frame","type":"transition","attrs":{"criteria":"reopen complex_frame: the user rejected the result, --because names the node that shows it","criteria_kind":"none","cause":"wrong_goal","requires_because":"true"}}
+{"kind":"edge","source":"complex_ask_accept","target":"abandoned@complex","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"user chose abandon"}}
+{"kind":"edge","source":"complex_check","target":"complex_exec_step","type":"transition","attrs":{"criteria":"reopen complex_exec_step: still complex and the goal holds, but the execution has issues, --because names the node that shows it","criteria_kind":"none","cause":"failed_check","requires_because":"true"}}
+{"kind":"edge","source":"complex_check","target":"complex_exec_plan","type":"transition","attrs":{"criteria":"reopen complex_exec_plan: the plan was wrong, --because names the node that shows it","criteria_kind":"none","cause":"bad_plan","requires_because":"true"}}
+{"kind":"edge","source":"complex_check","target":"complex_frame","type":"transition","attrs":{"criteria":"reopen complex_frame: the goal was wrong, --because names the node that shows it","criteria_kind":"none","cause":"wrong_goal","requires_because":"true"}}
+{"kind":"edge","source":"complex_scope","target":"complex_exec_step","type":"transition","attrs":{"criteria":"reopen complex_exec_step: still complex and the goal holds, but the execution has issues, --because names the node that shows it","criteria_kind":"none","cause":"failed_check","requires_because":"true"}}
+{"kind":"edge","source":"complex_scope","target":"complex_exec_plan","type":"transition","attrs":{"criteria":"reopen complex_exec_plan: the plan was wrong, --because names the node that shows it","criteria_kind":"none","cause":"bad_plan","requires_because":"true"}}
+{"kind":"edge","source":"complex_scope","target":"complex_frame","type":"transition","attrs":{"criteria":"reopen complex_frame: the goal was wrong, --because names the node that shows it","criteria_kind":"none","cause":"wrong_goal","requires_because":"true"}}
+{"kind":"edge","source":"complex_docs","target":"complex_check","type":"transition","attrs":{"criteria":"reopen complex_check: this state edited a file, so the check is stale, --because names the node that shows it","criteria_kind":"none","cause":"edited","requires_because":"true","when":"exempt from max_visits: a re-check after an edit is not a retry"}}
+{"kind":"edge","source":"complex_lint","target":"complex_check","type":"transition","attrs":{"criteria":"reopen complex_check: this state edited a file, so the check is stale, --because names the node that shows it","criteria_kind":"none","cause":"edited","requires_because":"true","when":"exempt from max_visits: a re-check after an edit is not a retry"}}
+{"kind":"edge","source":"complex_frame","target":"reclassify","type":"transition","attrs":{"criteria":"reopen reclassify: the task is not complex, --because names the node that shows it","criteria_kind":"none","cause":"not_complex","requires_because":"true"}}
+{"kind":"edge","source":"complex_look","target":"reclassify","type":"transition","attrs":{"criteria":"reopen reclassify: the task is not complex, --because names the node that shows it","criteria_kind":"none","cause":"not_complex","requires_because":"true"}}
+{"kind":"edge","source":"complex_exec_plan","target":"reclassify","type":"transition","attrs":{"criteria":"reopen reclassify: the plan shows the task is not complex, --because names the node that shows it","criteria_kind":"none","cause":"not_complex","requires_because":"true"}}
+{"kind":"edge","source":"complex_check","target":"reclassify","type":"transition","attrs":{"criteria":"reopen reclassify: the check shows the task is not complex, --because names the node that shows it","criteria_kind":"none","cause":"not_complex","requires_because":"true"}}
+{"kind":"edge","source":"complex_look","target":"blocked@complex","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the target state would be entered a third time (max_visits)"}}
+{"kind":"edge","source":"complex_baseline","target":"blocked@complex","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the target state would be entered a third time (max_visits)"}}
+{"kind":"edge","source":"complex_ask_baseline","target":"blocked@complex","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the target state would be entered a third time (max_visits)"}}
+{"kind":"edge","source":"complex_ask_plan","target":"blocked@complex","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the target state would be entered a third time (max_visits)"}}
+{"kind":"edge","source":"complex_check","target":"blocked@complex","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the target state would be entered a third time (max_visits)"}}
+{"kind":"edge","source":"complex_scope","target":"blocked@complex","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the target state would be entered a third time (max_visits)"}}
+{"kind":"edge","source":"complex_docs","target":"blocked@complex","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the target state would be entered a third time (max_visits)"}}
+{"kind":"edge","source":"complex_lint","target":"blocked@complex","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the target state would be entered a third time (max_visits)"}}
+{"kind":"edge","source":"complex_ask_accept","target":"blocked@complex","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the target state would be entered a third time (max_visits)"}}
+{"kind":"edge","source":"complex_exec_verify","target":"blocked@complex","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"the target state would be entered a third time (max_visits), counted per step"}}
+{"kind":"edge","source":"blocked@complex","target":"complex_frame","type":"transition","attrs":{"criteria":"reopen complex_frame: user approved unblock, --because names the node that shows it","criteria_kind":"none","cause":"wrong_goal","requires_because":"true"}}
+{"kind":"edge","source":"blocked@complex","target":"abandoned@complex","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"user chose abandon"}}
+{"kind":"edge","source":"class_2","target":"unbuilt","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"class_4","target":"unbuilt","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"unbuilt","target":"reclassify","type":"transition","attrs":{"criteria":"reopen reclassify: the user asked to classify again, --because names the node that shows it","criteria_kind":"none","cause":"unbuilt","requires_because":"true"}}
+{"kind":"edge","source":"unbuilt","target":"abandoned","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none","when":"user chose abandon"}}
+{"kind":"edge","source":"end@trivial","target":"end","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"end@simple","target":"end","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}
+{"kind":"edge","source":"end@complex","target":"end","type":"transition","attrs":{"criteria":"TODO","criteria_kind":"none"}}

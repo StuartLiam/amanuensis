@@ -1,0 +1,11 @@
+{
+  "name": "amanuensis-local",
+  "owner": { "name": "user_1" },
+  "plugins": [
+    {
+      "name": "amanuensis",
+      "source": "./",
+      "description": "Personal Claude Code flows: skills and hooks."
+    }
+  ]
+}

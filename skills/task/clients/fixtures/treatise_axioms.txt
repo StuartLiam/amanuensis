@@ -1,0 +1,6 @@
+24f02a966d27af61  { lang=python }
+  Every public function has a docstring
+  note: seed
+b61736c2b28d0620  { lang=python }
+  Prefer pathlib over os.path
+2 axiom(s)

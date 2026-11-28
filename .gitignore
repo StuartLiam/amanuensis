@@ -1,0 +1,25 @@
+# Claude Code working docs (kept locally, not published)
+CLAUDE.md
+.claude/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Runtime data written by the plugin while it runs (per-user, per-project)
+assets/repo_index/*
+!assets/repo_index/.gitkeep
+assets/tasks/
+assets/explore_turns/
+assets/repo_types.json
+
+# Per-project notes the plugin writes for every project that loads it.
+# Only the plugin's own copy is published.
+resources/*
+!resources/.gitkeep
+!resources/amanuensis/
+
+# Scratch
+sandbox/

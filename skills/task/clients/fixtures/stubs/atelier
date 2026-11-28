@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Stub Atelier: mimics the real V1 CLI's JSON envelopes (~/Documents/Code/Atelier)
+# closely enough for these tests, plus a call log in $STUB_LOG so tests can count calls.
+log="${STUB_LOG:-/dev/null}"
+echo "$*" >> "$log"
+case "$1" in
+  next)
+    if [ -n "${STUB_EMPTY:-}" ]; then
+      echo '{"item":null}'
+    else
+      echo '{"item":{"id":"item-7","intent":"Add a verbose flag to the cli"}}'
+    fi
+    ;;
+  widen) echo '{"provider":null,"candidates":[{"id":"c1","text":"Make quiet the default","via":"provocation","payload":{"technique":"inversion"}},{"id":"c2","text":"Copy the ladder other tools use for verbosity","via":"random-entry","payload":{"technique":"analogy"}}],"diversity":[],"notes":[]}' ;;
+  spark) echo '{"id":"spark-1"}' ;;
+  mark) echo '{"ok":true}' ;;
+  *) exit 2 ;;
+esac

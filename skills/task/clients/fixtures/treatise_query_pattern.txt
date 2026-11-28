@@ -1,0 +1,3 @@
+0cddfabff0ac00a8  {}
+  p2: pat two
+0 axiom(s), 1 pattern(s), 0 ref(s)
